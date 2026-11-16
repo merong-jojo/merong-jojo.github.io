@@ -136,10 +136,17 @@ if ("IntersectionObserver" in window) {
     if (error) {
       console.error("좋아요 실패:", error.message);
       if (!Number.isNaN(prev)) likeCountEl.textContent = prev; // 롤백
-    } else if (typeof data === "number") {
+      likeButton.classList.remove("is-liked");
+      likeButton.disabled = false; // 실패했을 때만 다시 눌러 재시도 가능
+      return;
+    }
+    if (typeof data === "number") {
       likeCountEl.textContent = data; // 서버 실제 값으로 보정
     }
-    likeButton.disabled = false;
+    // 성공: 이번 방문 동안 중복 클릭 방지 (버튼은 비활성 유지)
+    // 하트와 숫자 span은 그대로 두고 "좋아요" 라벨만 "완료"로 바꿈
+    const likeText = likeButton.querySelector(".like-text");
+    if (likeText) likeText.textContent = "완료";
   }
 
   if (likeButton) {
