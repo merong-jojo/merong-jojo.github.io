@@ -510,6 +510,24 @@ h2 {
   font-size: 0.92rem;
 }
 
+/* 게임 링크 로딩 안내 */
+.link-loading {
+  display: inline-block;
+  margin-left: 10px;
+  color: var(--gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.link-loading::before {
+  content: "⏳ ";
+}
+
+.card-body a.is-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
 /* 기록 타임라인: 펼치기 */
 .timeline-head {
   background: none;

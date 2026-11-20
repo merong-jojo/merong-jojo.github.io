@@ -336,3 +336,24 @@ if ("IntersectionObserver" in window) {
   window.addEventListener("resize", requestTick);
   onScroll(); // 첫 진입 시 1회 실행
 })();
+
+// ===== 갤러그 게임 링크: 클릭 시 로딩 안내 =====
+// 게임은 별도 페이지(/galage/)로 이동하며, 네트워크 상황에 따라
+// 전환이 느릴 수 있어요. 클릭하면 "불러오는 중" 안내를 보여 줘서
+// 사용자가 반응이 없다고 오해하지 않도록 합니다.
+(function () {
+  const link = document.getElementById("galaga-link");
+  const loading = document.getElementById("galaga-loading");
+  if (!link || !loading) return;
+
+  link.addEventListener("click", () => {
+    loading.hidden = false;
+    link.classList.add("is-loading");
+  });
+
+  // 뒤로 가기로 돌아왔을 때는 안내를 다시 숨김 (bfcache 대응)
+  window.addEventListener("pageshow", () => {
+    loading.hidden = true;
+    link.classList.remove("is-loading");
+  });
+})();
