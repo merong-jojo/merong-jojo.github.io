@@ -99,7 +99,7 @@ if ("IntersectionObserver" in window) {
 
   // 설정이 아직 안 됐으면 좋아요만 안내하고 중단 (방명록은 아래 별도 블록에서 동작)
   if (!configured || !window.supabase) {
-    if (likeCountEl) likeCountEl.textContent = "–";
+    if (likeCountEl) likeCountEl.textContent = "0";
     if (likeButton) {
       likeButton.addEventListener("click", () => {
         alert("좋아요 기능은 Supabase 설정 후 작동해요. (supabase-config.js에 URL과 키를 넣어 주세요.)");
@@ -143,24 +143,32 @@ if ("IntersectionObserver" in window) {
       .eq("id", 1)
       .single();
     if (error) {
+      // 조회 실패(테이블 없음·RLS 차단·네트워크 등)해도 사용자가 현황을 알 수 있게
+      // "–" 대신 0으로 표시해 둠. 클릭 시에는 서버 값으로 보정됨.
       console.error("좋아요 불러오기 실패:", error.message);
+      if (likeCountEl) likeCountEl.textContent = "0";
       return;
     }
-    if (likeCountEl) likeCountEl.textContent = data.count;
+    // data.count가 숫자가 아니면(예: null) 0으로 처리
+    const count = Number(data && data.count);
+    if (likeCountEl) likeCountEl.textContent = Number.isNaN(count) ? "0" : count;
   }
 
   async function addLike() {
     if (!likeButton) return;
     likeButton.disabled = true;
     // 낙관적 업데이트: 눌리자마자 숫자부터 올림
-    const prev = parseInt(likeCountEl.textContent, 10);
-    if (!Number.isNaN(prev)) likeCountEl.textContent = prev + 1;
+    // 현재 표시가 "–"처럼 숫자가 아니어도(조회 실패 등) 0에서 시작해 1로 올려,
+    // 클릭했는데 아무 변화가 없어 보이는 문제를 막음.
+    const parsed = parseInt(likeCountEl ? likeCountEl.textContent : "", 10);
+    const prevNum = Number.isNaN(parsed) ? 0 : parsed;
+    if (likeCountEl) likeCountEl.textContent = prevNum + 1;
     likeButton.classList.add("is-liked");
 
     const { data, error } = await client.rpc("increment_likes");
     if (error) {
       console.error("좋아요 실패:", error.message);
-      if (!Number.isNaN(prev)) likeCountEl.textContent = prev; // 롤백
+      if (likeCountEl) likeCountEl.textContent = prevNum; // 롤백
       likeButton.classList.remove("is-liked");
       likeButton.disabled = false; // 실패했을 때만 다시 눌러 재시도 가능
       return;
