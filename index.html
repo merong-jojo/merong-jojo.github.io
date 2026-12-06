@@ -6,6 +6,16 @@
   <meta name="description" content="브랜드와 콘텐츠를 중심으로, 경험을 바탕으로 한 고객 중심 마케터를 준비하는 국민대학교 경영정보학부 학생 권지민의 홈페이지입니다.">
   <title>권지민 | 브랜드·콘텐츠 마케터를 준비하는 경영정보학부 학생</title>
   <link rel="stylesheet" href="style.css">
+  <!-- 저장된 테마를 페이지가 그려지기 전에 적용해 깜빡임을 막아요 -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
@@ -21,10 +31,27 @@
       <a href="#works">작업</a>
       <a href="#activity">활동</a>
       <a href="#record">기록</a>
+      <a href="#think">생각</a>
       <a href="#contact">연락</a>
       <a href="#guestbook">방명록</a>
     </nav>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="어두운 테마 켜기" aria-pressed="false">
+      <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+    </button>
   </header>
+
+  <!-- 좌측 세로 목차 (데스크톱에서만 표시) -->
+  <nav class="side-toc" aria-label="섹션 목차">
+    <ol>
+      <li><a href="#about" data-toc="about"><span class="toc-num">01</span><span class="toc-label">소개</span></a></li>
+      <li><a href="#works" data-toc="works"><span class="toc-num">02</span><span class="toc-label">작업</span></a></li>
+      <li><a href="#activity" data-toc="activity"><span class="toc-num">03</span><span class="toc-label">활동</span></a></li>
+      <li><a href="#record" data-toc="record"><span class="toc-num">04</span><span class="toc-label">기록</span></a></li>
+      <li><a href="#think" data-toc="think"><span class="toc-num">05</span><span class="toc-label">생각</span></a></li>
+      <li><a href="#contact" data-toc="contact"><span class="toc-num">06</span><span class="toc-label">연락</span></a></li>
+      <li><a href="#guestbook" data-toc="guestbook"><span class="toc-num">07</span><span class="toc-label">방명록</span></a></li>
+    </ol>
+  </nav>
 
   <main id="top">
 
@@ -38,6 +65,11 @@
       <h1>경험을 콘텐츠로 바꾸고,<br>브랜드의 이야기를 만듭니다</h1>
       <p class="lead">브랜드와 콘텐츠를 중심으로 공부하는 경영정보학부 학생이에요.</p>
       <p class="lead">제 소개 홈페이지를 직접 눌러보며 제 생각과 작업을 탐색해보세요!</p>
+      <ul class="hero-chips" aria-label="핵심 관심 분야">
+        <li>브랜드</li>
+        <li>콘텐츠</li>
+        <li>고객 경험</li>
+      </ul>
       <div class="button-row">
         <a class="button" href="#works">작업 탐색하기</a>
         <a class="button ghost" href="#about">어떤 마케터인지 보기</a>
@@ -104,6 +136,22 @@
           <dd>경험 기반 고객 중심 마케터</dd>
         </div>
       </dl>
+
+      <!-- 숫자 카운트업: 화면에 들어오면 0부터 올라감 -->
+      <ul class="stats" aria-label="한눈에 보는 숫자">
+        <li>
+          <span class="stat-num" data-count-to="7" data-count-suffix="개">0</span>
+          <span class="stat-label">탐색 섹션</span>
+        </li>
+        <li>
+          <span class="stat-num" data-count-to="3" data-count-suffix="가지">0</span>
+          <span class="stat-label">핵심 관심 분야</span>
+        </li>
+        <li>
+          <span class="stat-num" data-count-to="2" data-count-suffix="개">0</span>
+          <span class="stat-label">공개한 작업물</span>
+        </li>
+      </ul>
     </section>
 
     <!-- 작업: 클릭하면 펼쳐지는 카드 -->
@@ -290,6 +338,7 @@
         <div class="field">
           <label for="gb-message">메시지</label>
           <textarea id="gb-message" name="message" maxlength="500" rows="3" required placeholder="남기고 싶은 말을 적어 주세요 (최대 500자)"></textarea>
+          <span class="gb-counter" id="gb-counter" aria-live="polite">0 / 500</span>
         </div>
         <div class="guestbook-actions">
           <button type="submit" class="button" id="gb-submit">남기기</button>
@@ -307,6 +356,11 @@
   <footer class="site-footer">
     <p>© 2026 권지민 · 국민대학교 경영정보학부</p>
   </footer>
+
+  <!-- 맨 위로 버튼 -->
+  <a href="#top" class="to-top" id="to-top" aria-label="맨 위로 이동">
+    <span aria-hidden="true">↑</span>
+  </a>
 
   <!-- Supabase 클라이언트 (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
