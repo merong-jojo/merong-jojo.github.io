@@ -331,14 +331,12 @@ if ("IntersectionObserver" in window) {
 (function () {
   const progressBar = document.getElementById("scroll-progress-bar");
 
-  // 헤더 메뉴 + 좌측 세로 목차의 #앵커 링크를 모두 수집 (href가 "#..."로 시작)
+  // 헤더 메뉴의 #앵커 링크를 수집 (href가 "#..."로 시작)
   const navLinks = Array.from(
-    document.querySelectorAll(
-      '.site-header nav a[href^="#"], .side-toc a[href^="#"]'
-    )
+    document.querySelectorAll('.site-header nav a[href^="#"]')
   );
 
-  // 같은 섹션을 가리키는 링크들을 한 묶음으로 매핑 (헤더 링크 + 목차 링크)
+  // 같은 섹션을 가리키는 링크들을 한 묶음으로 매핑
   const sectionMap = new Map();
   navLinks.forEach((link) => {
     const id = link.getAttribute("href").slice(1);
